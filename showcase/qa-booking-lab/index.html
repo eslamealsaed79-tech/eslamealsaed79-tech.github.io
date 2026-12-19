@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A deterministic browser lab for booking flows, API-like responses, role boundaries and RTL/LTR review.">
+  <title>QA Booking Lab · Islam Elsaied</title>
+  <style>
+    :root{color-scheme:light;--ink:#17252a;--muted:#627076;--paper:#f5f3ed;--card:#fffdf8;--line:#d8ded9;--green:#17483f;--mint:#dff4e8;--orange:#d56c3f;--red:#b74646;--blue:#315e78;--shadow:0 18px 48px rgba(24,48,43,.08)}
+    *{box-sizing:border-box}html{background:var(--paper);scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,select,input{font:inherit}button{cursor:pointer}a{color:inherit}
+    .shell{width:min(1180px,calc(100% - 36px));margin:auto}.top{padding:28px 0 18px;display:flex;justify-content:space-between;align-items:center;gap:20px}.back{color:var(--green);font-weight:700;text-decoration:none}.eyebrow{color:var(--orange);font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.mast{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:end;padding:46px 0 34px}.mast h1{font-size:clamp(2.4rem,6vw,5rem);line-height:.98;letter-spacing:-.06em;margin:12px 0 20px;max-width:720px}.mast p{color:var(--muted);max-width:650px;font-size:1.1rem}.toolbar{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.toolbar button,.toolbar select,.action{border:1px solid var(--line);border-radius:999px;background:var(--card);padding:10px 15px;color:var(--ink);font-weight:700}.toolbar button:hover,.toolbar select:hover,.action:hover{border-color:var(--green)}.toolbar .primary,.action.primary{background:var(--green);color:white;border-color:var(--green)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:26px}.card h2{font-size:1.3rem;letter-spacing:-.02em;margin:0 0 7px}.card h3{font-size:1rem;margin:0 0 5px}.muted{color:var(--muted)}.small{font-size:.86rem;color:var(--muted)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:.84rem;font-weight:800;color:var(--muted)}.field input,.field select{width:100%;background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--ink)}.field input:focus,.field select:focus{outline:3px solid rgba(49,94,120,.16);border-color:var(--blue)}.form-actions{display:flex;align-items:center;gap:12px;grid-column:1/-1;margin-top:4px}.result{border-radius:12px;padding:12px 14px;margin-top:15px;min-height:49px;background:#eef2ef;color:var(--muted)}.result.success{background:var(--mint);color:#155740}.result.error{background:#fbe9e8;color:#8b3030}.status{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:.76rem;font-weight:800;background:#e8eceb;color:var(--muted)}.status.ok{background:var(--mint);color:#155740}.status.warn{background:#fff0db;color:#9a541b}.status.bad{background:#fbe9e8;color:#8b3030}
+    .contract{display:grid;gap:13px;margin-top:18px}.endpoint{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fbfcf8}.endpoint code{font-size:.85rem;color:var(--blue)}.endpoint button{border:0;background:transparent;color:var(--green);font-weight:800}.log{min-height:170px;max-height:260px;overflow:auto;background:#18252b;color:#ecf4f0;border-radius:14px;padding:14px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}.log-row{display:grid;grid-template-columns:58px 1fr auto;gap:10px;border-bottom:1px solid rgba(255,255,255,.13);padding:6px 0}.log-row:last-child{border-bottom:0}.log-row .code-2xx{color:#97e2b9}.log-row .code-4xx{color:#ffaf9c}.empty{color:#9cadab}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:44px 0 13px}.section-head h2{font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.04em;margin:0}.schedule-table{width:100%;border-collapse:collapse;margin-top:15px}.schedule-table th,.schedule-table td{text-align:start;vertical-align:middle;padding:12px 8px;border-bottom:1px solid var(--line)}.schedule-table th{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.schedule-table .cancel{border:1px solid #efc6bc;background:#fff6f2;border-radius:999px;color:#9a3f31;padding:6px 11px;font-weight:800}.schedule-table .cancel:hover{background:#fbe9e8}.scenarios{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.scenario{border:1px solid var(--line);border-radius:15px;background:#fbfcf8;text-align:start;padding:15px;min-height:140px;color:var(--ink)}.scenario:hover{border-color:var(--blue);transform:translateY(-2px)}.scenario strong{display:block;margin-bottom:7px}.scenario span{display:block;color:var(--muted);font-size:.85rem}.scenario-result{margin-top:15px;border-top:1px solid var(--line);padding-top:15px;min-height:54px}.two{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin:18px 0 42px}.evidence-table{width:100%;border-collapse:collapse;margin-top:15px}.evidence-table th,.evidence-table td{text-align:start;vertical-align:top;padding:11px 8px;border-bottom:1px solid var(--line)}.evidence-table th{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.report-box{border-left:4px solid var(--orange);background:#fff6ed;padding:16px;border-radius:0 14px 14px 0;margin-top:16px}.report-box dt{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800}.report-box dd{margin:2px 0 12px}.notice{border:1px dashed #b9c9c0;background:#edf5ef;border-radius:16px;padding:16px 18px;margin-bottom:50px;color:#365448}.footer{padding:22px 0 42px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.rtl{text-align:right}.rtl .toolbar{justify-content:flex-start}.rtl .report-box{border-left:0;border-right:4px solid var(--orange);border-radius:14px 0 0 14px}
+    @media(max-width:850px){.mast,.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.scenarios{grid-template-columns:1fr 1fr}.toolbar{justify-content:flex-start}.mast{padding-top:28px}}
+    @media(max-width:540px){.shell{width:min(100% - 24px,1180px)}.top{padding-top:16px}.mast h1{font-size:3rem}.card{padding:19px;border-radius:17px}.form-grid{grid-template-columns:1fr}.field.full,.form-actions{grid-column:auto}.scenarios{grid-template-columns:1fr}.endpoint{align-items:flex-start;flex-direction:column}.log-row{grid-template-columns:48px 1fr auto;font-size:11px}.schedule-table{font-size:.82rem}.schedule-table th:nth-child(2),.schedule-table td:nth-child(2){display:none}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <a class="back" href="/">← <span data-copy="portfolio">Portfolio</span></a>
+      <span class="eyebrow" data-copy="eyebrow">QA / integration lab</span>
+    </header>
+
+    <main id="qa-lab">
+      <section class="mast">
+        <div>
+          <span class="eyebrow" data-copy="kicker">A small system, examined closely</span>
+          <h1 data-copy="title">Booking flows you can inspect.</h1>
+          <p data-copy="intro">A deterministic browser lab for checking happy paths, rejected requests, role boundaries and bilingual interface behavior. Every response is local and repeatable.</p>
+        </div>
+        <div class="toolbar" aria-label="Lab controls">
+          <button class="primary" id="language-toggle" type="button">العربية</button>
+          <label class="small" for="role-select"><span data-copy="roleLabel">View as</span>
+            <select id="role-select"><option value="client">Client</option><option value="admin">Admin</option></select>
+          </label>
+          <button id="reset-lab" type="button" data-copy="reset">Reset lab</button>
+        </div>
+      </section>
+
+      <section class="grid" aria-label="Interactive booking and API contract">
+        <article class="card">
+          <span class="eyebrow" data-copy="bookingKicker">01 / user journey</span>
+          <h2 data-copy="bookingTitle">Book a time slot</h2>
+          <p class="muted" data-copy="bookingIntro">Use fictional data. The form sends a simulated POST request and exposes its response below.</p>
+          <form id="booking-form" class="form-grid">
+            <div class="field"><label for="customer-name" data-copy="nameLabel">Name</label><input id="customer-name" value="Lina Hassan" autocomplete="off"></div>
+            <div class="field"><label for="customer-email" data-copy="emailLabel">Email</label><input id="customer-email" value="reviewer@example.com" autocomplete="off"></div>
+            <div class="field"><label for="service" data-copy="serviceLabel">Service</label><select id="service"><option value="consultation">Product consultation</option><option value="review">QA review</option></select></div>
+            <div class="field"><label for="slot" data-copy="slotLabel">Available slot</label><select id="slot"></select></div>
+            <div class="form-actions"><button class="action primary" type="submit" data-copy="book">Book slot</button><span class="small" data-copy="fictional">Fictional browser data</span></div>
+          </form>
+          <div id="booking-result" class="result" role="status" aria-live="polite"><span data-copy="ready">Ready for a request.</span></div>
+        </article>
+
+        <article class="card">
+          <span class="eyebrow" data-copy="contractKicker">02 / contract surface</span>
+          <h2 data-copy="contractTitle">API-like responses</h2>
+          <p class="muted" data-copy="contractIntro">The lab makes status codes and failure reasons visible so a reviewer can reproduce the behavior.</p>
+          <div class="contract">
+            <div class="endpoint"><code>GET /api/slots</code><button type="button" data-endpoint="slots" data-copy="run">Run</button></div>
+            <div class="endpoint"><code>GET /api/admin/bookings</code><button type="button" data-endpoint="admin" data-copy="run">Run</button></div>
+            <div id="api-log" class="log" aria-label="Request log"><div class="empty" data-copy="emptyLog">No requests yet. Run a scenario or query an endpoint.</div></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="card" aria-labelledby="schedule-heading">
+        <div class="section-head" style="margin-top:0"><div><span class="eyebrow" data-copy="scheduleKicker">02b / state after the request</span><h2 id="schedule-heading" data-copy="scheduleTitle">Local schedule</h2></div><span class="small" data-copy="scheduleHint">Cancel a fictional booking to release its slot.</span></div>
+        <div id="schedule-content"><p class="small" data-copy="noBookings">No bookings yet.</p></div>
+      </section>
+
+      <section aria-labelledby="scenario-heading">
+        <div class="section-head"><div><span class="eyebrow" data-copy="scenarioKicker">03 / repeatable checks</span><h2 id="scenario-heading" data-copy="scenarioTitle">Run a focused scenario</h2></div><span class="small" data-copy="scenarioHint">The same input produces the same expected status.</span></div>
+        <div class="scenarios">
+          <button class="scenario" type="button" data-scenario="happy"><strong data-copy="happyTitle">Happy path</strong><span data-copy="happyDesc">Valid request → 201 Created</span></button>
+          <button class="scenario" type="button" data-scenario="conflict"><strong data-copy="conflictTitle">Conflict guard</strong><span data-copy="conflictDesc">Second booking → 409 Conflict</span></button>
+          <button class="scenario" type="button" data-scenario="invalid"><strong data-copy="invalidTitle">Validation guard</strong><span data-copy="invalidDesc">Bad email → 422 Unprocessable</span></button>
+          <button class="scenario" type="button" data-scenario="permissions"><strong data-copy="permissionTitle">Role boundary</strong><span data-copy="permissionDesc">Client admin request → 403 Forbidden</span></button>
+          <button class="scenario" type="button" data-scenario="cancel"><strong data-copy="cancelTitle">Release a slot</strong><span data-copy="cancelDesc">Cancel booking → 204 No Content</span></button>
+        </div>
+        <div id="scenario-result" class="scenario-result" aria-live="polite"><span class="small" data-copy="scenarioReady">Choose a check to generate evidence.</span></div>
+      </section>
+
+      <section class="two">
+        <article class="card">
+          <span class="eyebrow" data-copy="evidenceKicker">04 / evidence card</span>
+          <h2 data-copy="evidenceTitle">What this lab demonstrates</h2>
+          <table class="evidence-table">
+            <thead><tr><th data-copy="checkHead">Check</th><th data-copy="evidenceHead">Evidence</th></tr></thead>
+            <tbody>
+              <tr><td data-copy="row1Check">Functional flow</td><td data-copy="row1Evidence">A valid booking receives a stable 201 response and appears in the local schedule.</td></tr>
+              <tr><td data-copy="row2Check">Negative path</td><td data-copy="row2Evidence">A duplicate slot is rejected with 409; invalid input is rejected with 422.</td></tr>
+              <tr><td data-copy="row3Check">Access control</td><td data-copy="row3Evidence">The client role cannot read the admin collection and receives 403.</td></tr>
+              <tr><td data-copy="row4Check">Localization</td><td data-copy="row4Evidence">The same journey switches between English LTR and Arabic RTL without changing the contract.</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="card">
+          <span class="eyebrow" data-copy="reportKicker">05 / report format</span>
+          <h2 data-copy="reportTitle">Example test note</h2>
+          <div class="report-box">
+            <dl>
+              <dt data-copy="bugIdLabel">ID / status</dt><dd><strong>QA-BOOK-02</strong> · <span class="status ok" data-copy="verified">Verified guardrail</span></dd>
+              <dt data-copy="stepsLabel">Steps</dt><dd data-copy="stepsText">Book 10:00 with a valid email, then submit the same slot again.</dd>
+              <dt data-copy="expectedLabel">Expected</dt><dd data-copy="expectedText">The second request is rejected and the first booking remains the only active record.</dd>
+              <dt data-copy="actualLabel">Observed</dt><dd data-copy="actualText">409 Conflict · SLOT_ALREADY_BOOKED. The response is visible in the request log.</dd>
+            </dl>
+          </div>
+        </article>
+      </section>
+
+      <section class="notice" aria-label="Scope note">
+        <strong data-copy="scopeTitle">Scope note:</strong> <span data-copy="scopeText">This is a portfolio QA exercise. It uses a deterministic in-browser service, fictional records and no real booking, payment, account or external API. It demonstrates how I frame contracts, explore failure paths and retain evidence; it does not claim production backend or mobile-native coverage.</span>
+      </section>
+    </main>
+
+    <footer class="footer"><span data-copy="footer">Islam Elsaied · AI-assisted product builder · local QA evidence</span><a href="/work/qa-booking-lab/" data-copy="caseStudy">Read the case study →</a></footer>
+  </div>
+
+  <script>
+    const copy = {
+      en: {
+        portfolio:'Portfolio',eyebrow:'QA / integration lab',kicker:'A small system, examined closely',title:'Booking flows you can inspect.',intro:'A deterministic browser lab for checking happy paths, rejected requests, role boundaries and bilingual interface behavior. Every response is local and repeatable.',roleLabel:'View as',reset:'Reset lab',bookingKicker:'01 / user journey',bookingTitle:'Book a time slot',bookingIntro:'Use fictional data. The form sends a simulated POST request and exposes its response below.',nameLabel:'Name',emailLabel:'Email',serviceLabel:'Service',slotLabel:'Available slot',book:'Book slot',fictional:'Fictional browser data',ready:'Ready for a request.',contractKicker:'02 / contract surface',contractTitle:'API-like responses',contractIntro:'The lab makes status codes and failure reasons visible so a reviewer can reproduce the behavior.',run:'Run',emptyLog:'No requests yet. Run a scenario or query an endpoint.',scheduleKicker:'02b / state after the request',scheduleTitle:'Local schedule',scheduleHint:'Cancel a fictional booking to release its slot.',noBookings:'No bookings yet.',bookingTableId:'ID',bookingTableSlot:'Slot',bookingTableStatus:'Status',bookingTableAction:'Action',active:'Active',confirmed:'Confirmed',cancelAction:'Cancel',confirmAction:'Confirm',cancelTitle:'Release a slot',cancelDesc:'Cancel booking → 204 No Content',scenarioKicker:'03 / repeatable checks',scenarioTitle:'Run a focused scenario',scenarioHint:'The same input produces the same expected status.',happyTitle:'Happy path',happyDesc:'Valid request → 201 Created',conflictTitle:'Conflict guard',conflictDesc:'Second booking → 409 Conflict',invalidTitle:'Validation guard',invalidDesc:'Bad email → 422 Unprocessable',permissionTitle:'Role boundary',permissionDesc:'Client admin request → 403 Forbidden',scenarioReady:'Choose a check to generate evidence.',evidenceKicker:'04 / evidence card',evidenceTitle:'What this lab demonstrates',checkHead:'Check',evidenceHead:'Evidence',row1Check:'Functional flow',row1Evidence:'A valid booking receives a stable 201 response and appears in the local schedule.',row2Check:'Negative path',row2Evidence:'A duplicate slot is rejected with 409; invalid input is rejected with 422.',row3Check:'Access control',row3Evidence:'The client role cannot read the admin collection and receives 403.',row4Check:'Localization',row4Evidence:'The same journey switches between English LTR and Arabic RTL without changing the contract.',reportKicker:'05 / report format',reportTitle:'Example test note',bugIdLabel:'ID / status',verified:'Verified guardrail',stepsLabel:'Steps',stepsText:'Book 10:00 with a valid email, then submit the same slot again.',expectedLabel:'Expected',expectedText:'The second request is rejected and the first booking remains the only active record.',actualLabel:'Observed',actualText:'409 Conflict · SLOT_ALREADY_BOOKED. The response is visible in the request log.',scopeTitle:'Scope note:',scopeText:'This is a portfolio QA exercise. It uses a deterministic in-browser service, fictional records and no real booking, payment, account or external API. It demonstrates how I frame contracts, explore failure paths and retain evidence; it does not claim production backend or mobile-native coverage.',footer:'Islam Elsaied · AI-assisted product builder · local QA evidence',caseStudy:'Read the case study →',bookingSuccess:'Booking created',bookingConflict:'That slot is already booked.',invalidEmail:'Enter a valid email address.',adminDenied:'Client role cannot access the admin collection.',adminAllowed:'Admin collection returned',scenarioPass:'PASS',scenarioFail:'CHECK',response:'Response',record:'record',cancelled:'Booking cancelled.'
+      },
+      ar: {
+        portfolio:'البورتفوليو',eyebrow:'معمل QA والتكامل',kicker:'نظام صغير نفحصه بدقة',title:'تقدر تفحص رحلة الحجز بنفسك.',intro:'معمل متصفح ثابت لفحص المسار السليم، والطلبات المرفوضة، وحدود الصلاحيات، وسلوك الواجهة بالعربية والإنجليزية. كل نتيجة محلية وقابلة للتكرار.',roleLabel:'العرض بصلاحية',reset:'إعادة المعمل',bookingKicker:'٠١ / رحلة المستخدم',bookingTitle:'احجز موعدًا',bookingIntro:'استخدم بيانات خيالية. النموذج يرسل طلب POST محاكى ويعرض النتيجة أسفله.',nameLabel:'الاسم',emailLabel:'البريد الإلكتروني',serviceLabel:'الخدمة',slotLabel:'الموعد المتاح',book:'احجز الموعد',fictional:'بيانات خيالية داخل المتصفح',ready:'المعمل جاهز لاستقبال طلب.',contractKicker:'٠٢ / سطح العقد',contractTitle:'استجابات شبيهة بالـ API',contractIntro:'المعمل يظهر أكواد الحالة وأسباب الفشل حتى يستطيع المراجع إعادة السلوك.',run:'تشغيل',emptyLog:'لا توجد طلبات بعد. شغّل سيناريو أو استعلم عن نقطة نهاية.',scheduleKicker:'٠٢ب / الحالة بعد الطلب',scheduleTitle:'الجدول المحلي',scheduleHint:'ألغِ حجزًا خياليًا لإتاحة الموعد مرة أخرى.',noBookings:'لا توجد حجوزات بعد.',bookingTableId:'المعرّف',bookingTableSlot:'الموعد',bookingTableStatus:'الحالة',bookingTableAction:'الإجراء',active:'نشط',confirmed:'مؤكد',cancelAction:'إلغاء',confirmAction:'تأكيد',cancelTitle:'إتاحة الموعد',cancelDesc:'إلغاء الحجز ← 204 No Content',scenarioKicker:'٠٣ / فحوص قابلة للتكرار',scenarioTitle:'شغّل سيناريو محدد',scenarioHint:'نفس المدخلات تعطي حالة متوقعة ثابتة.',happyTitle:'المسار السليم',happyDesc:'طلب صحيح ← 201 Created',conflictTitle:'منع التعارض',conflictDesc:'الحجز الثاني ← 409 Conflict',invalidTitle:'التحقق من البيانات',invalidDesc:'بريد غير صحيح ← 422 Unprocessable',permissionTitle:'حد الصلاحية',permissionDesc:'العميل يطلب الإدارة ← 403 Forbidden',scenarioReady:'اختر فحصًا لتوليد الدليل.',evidenceKicker:'٠٤ / بطاقة الدليل',evidenceTitle:'ماذا يثبت هذا المعمل',checkHead:'الفحص',evidenceHead:'الدليل',row1Check:'المسار الوظيفي',row1Evidence:'الحجز الصحيح يحصل على 201 ثابت ويظهر في الجدول المحلي.',row2Check:'المسار السلبي',row2Evidence:'الموعد المكرر يُرفض بـ 409، والمدخل غير الصحيح بـ 422.',row3Check:'الصلاحيات',row3Evidence:'صلاحية العميل لا تقرأ مجموعة الإدارة وتحصل على 403.',row4Check:'الترجمة والاتجاه',row4Evidence:'نفس الرحلة تنتقل بين LTR الإنجليزية وRTL العربية دون تغيير العقد.',reportKicker:'٠٥ / صيغة التقرير',reportTitle:'مثال لملاحظة اختبار',bugIdLabel:'المعرّف / الحالة',verified:'حاجز تم التحقق منه',stepsLabel:'الخطوات',stepsText:'احجز موعد 10:00 ببريد صحيح، ثم أرسل الموعد نفسه مرة أخرى.',expectedLabel:'المتوقع',expectedText:'يُرفض الطلب الثاني ويظل الحجز الأول هو السجل النشط الوحيد.',actualLabel:'الملاحظ',actualText:'409 Conflict · SLOT_ALREADY_BOOKED. تظهر النتيجة في سجل الطلبات.',scopeTitle:'نطاق المعمل:',scopeText:'هذا تمرين QA ضمن البورتفوليو. يستخدم خدمة ثابتة داخل المتصفح وسجلات خيالية، ولا ينفذ حجزًا أو دفعًا أو حسابًا حقيقيًا ولا يتصل بواجهة خارجية. يوضح طريقة صياغة العقود وفحص مسارات الفشل وحفظ الدليل، ولا يدعي وجود backend إنتاجي أو تغطية تطبيقات أصلية.',footer:'إسلام السيد · AI-assisted product builder · دليل QA محلي',caseStudy:'اقرأ دراسة الحالة ←',bookingSuccess:'تم إنشاء الحجز',bookingConflict:'هذا الموعد محجوز بالفعل.',invalidEmail:'اكتب بريدًا إلكترونيًا صحيحًا.',adminDenied:'صلاحية العميل لا يمكنها الوصول إلى مجموعة الإدارة.',adminAllowed:'تم إرجاع مجموعة الإدارة',scenarioPass:'ناجح',scenarioFail:'راجع النتيجة',response:'الاستجابة',record:'سجل',cancelled:'تم إلغاء الحجز.'
+      }
+    };
+    const slots = [
+      { id:'slot-1', en:'Monday · 10:00', ar:'الإثنين · 10:00' },
+      { id:'slot-2', en:'Tuesday · 14:00', ar:'الثلاثاء · 14:00' },
+      { id:'slot-3', en:'Wednesday · 16:30', ar:'الأربعاء · 16:30' }
+    ];
+    const state = { language:'en', role:'client', bookings:[], requests:[], nextId:1 };
+    const $ = selector => document.querySelector(selector);
+    const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const t = key => copy[state.language][key] || copy.en[key] || key;
+    function response(status, data){ return { status, data }; }
+    function api(method, path, body = {}, overrideRole = state.role){
+      if(method === 'GET' && path === '/api/slots') return response(200,{slots:slots.map(slot=>({...slot,booked:state.bookings.some(item=>item.slotId===slot.id&&item.status==='active')}))});
+      if(method === 'GET' && path === '/api/bookings') return response(200,{bookings:state.bookings});
+      if(method === 'GET' && path === '/api/admin/bookings') return overrideRole === 'admin' ? response(200,{bookings:state.bookings}) : response(403,{code:'FORBIDDEN',message:'ADMIN_ROLE_REQUIRED'});
+      if(method === 'POST' && path === '/api/bookings'){
+        if(!body.name?.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email || '')) return response(422,{code:'VALIDATION_ERROR',message:'VALID_EMAIL_AND_NAME_REQUIRED'});
+        if(!slots.some(slot=>slot.id===body.slotId)) return response(404,{code:'SLOT_NOT_FOUND'});
+        if(state.bookings.some(item=>item.slotId===body.slotId&&item.status==='active')) return response(409,{code:'SLOT_ALREADY_BOOKED'});
+        const booking={id:`BKG-${String(state.nextId++).padStart(3,'0')}`,name:body.name.trim(),email:body.email.trim(),service:body.service,slotId:body.slotId,status:'active'};
+        state.bookings.push(booking); return response(201,{booking});
+      }
+      if(method === 'DELETE' && path.startsWith('/api/bookings/')){
+        const booking=state.bookings.find(item=>item.id===path.split('/').pop());
+        if(!booking) return response(404,{code:'BOOKING_NOT_FOUND'});
+        booking.status='cancelled'; return response(204,{});
+      }
+      return response(404,{code:'ROUTE_NOT_FOUND'});
+    }
+    function record(method,path,result){
+      state.requests.unshift({method,path,status:result.status,data:result.data}); state.requests=state.requests.slice(0,8); renderLog();
+    }
+    function renderLog(){
+      const log=$('#api-log');
+      if(!state.requests.length){log.innerHTML=`<div class="empty">${esc(t('emptyLog'))}</div>`;return;}
+      log.innerHTML=state.requests.map(item=>`<div class="log-row"><span>${item.method}</span><span>${esc(item.path)}</span><strong class="${item.status<300?'code-2xx':'code-4xx'}">${item.status}</strong></div>`).join('');
+    }
+    function renderSlots(){
+      const select=$('#slot'); const current=select.value;
+      select.innerHTML=slots.map(slot=>{const booked=state.bookings.some(item=>item.slotId===slot.id&&item.status==='active');return `<option value="${slot.id}" ${booked?'disabled':''}>${esc(slot[state.language])}${booked?' · '+(state.language==='ar'?'محجوز':'booked'):''}</option>`}).join('');
+      if([...select.options].some(option=>option.value===current&&!option.disabled)) select.value=current;
+      renderSchedule();
+    }
+    function renderSchedule(){
+      const target=$('#schedule-content');
+      if(!state.bookings.length){target.innerHTML=`<p class="small">${esc(t('noBookings'))}</p>`;return;}
+      target.innerHTML=`<table class="schedule-table"><thead><tr><th>${esc(t('bookingTableId'))}</th><th>${esc(t('bookingTableSlot'))}</th><th>${esc(t('bookingTableStatus'))}</th><th>${esc(t('bookingTableAction'))}</th></tr></thead><tbody>${state.bookings.map(booking=>{const slot=slots.find(item=>item.id===booking.slotId);const active=booking.status==='active';return `<tr><td><code>${esc(booking.id)}</code></td><td>${esc(slot?.[state.language]||booking.slotId)}</td><td><span class="status ${active?'ok':''}">${esc(active?t('active'):booking.status)}</span></td><td>${active?`<button class="cancel" type="button" data-cancel="${esc(booking.id)}">${esc(t('cancelAction'))}</button>`:'—'}</td></tr>`}).join('')}</tbody></table>`;
+      target.querySelectorAll('[data-cancel]').forEach(button=>button.addEventListener('click',()=>{const result=runRequest('DELETE',`/api/bookings/${button.dataset.cancel}`);if(result.status===204)setResult(t('cancelled'),true);renderSlots();}));
+    }
+    function setResult(message, good){const el=$('#booking-result');el.className=`result ${good?'success':'error'}`;el.textContent=message;}
+    function renderScenario(message, good){$('#scenario-result').innerHTML=`<span class="status ${good?'ok':'bad'}">${good?t('scenarioPass'):t('scenarioFail')}</span> <strong>${esc(message)}</strong>`;}
+    function runRequest(method,path,body={},overrideRole=state.role){const result=api(method,path,body,overrideRole);record(method,path,result);return result;}
+    function scenario(type){
+      if(type==='happy'){
+        const result=runRequest('POST','/api/bookings',{name:'Demo Client',email:'demo@example.com',service:'consultation',slotId:'slot-1'});
+        renderScenario(`${t('response')}: ${result.status} · ${result.status===201?t('bookingSuccess'):'unexpected response'}`,result.status===201);renderSlots();return;
+      }
+      if(type==='conflict'){
+        const first=runRequest('POST','/api/bookings',{name:'First Client',email:'first@example.com',service:'review',slotId:'slot-2'});
+        const second=runRequest('POST','/api/bookings',{name:'Second Client',email:'second@example.com',service:'review',slotId:'slot-2'});
+        renderScenario(`${t('response')}: ${first.status} → ${second.status} · ${second.data.code||''}`,first.status===201&&second.status===409);renderSlots();return;
+      }
+      if(type==='invalid'){
+        const result=runRequest('POST','/api/bookings',{name:'Demo Client',email:'wrong-address',service:'consultation',slotId:'slot-3'});
+        renderScenario(`${t('response')}: ${result.status} · ${result.data.code||''}`,result.status===422);return;
+      }
+      if(type==='permissions'){
+        const result=runRequest('GET','/api/admin/bookings',{},'client');renderScenario(`${t('response')}: ${result.status} · ${result.data.code||''}`,result.status===403);return;
+      }
+      if(type==='cancel'){
+        const created=runRequest('POST','/api/bookings',{name:'Release Client',email:'release@example.com',service:'consultation',slotId:'slot-3'});
+        const cancelled=created.status===201?runRequest('DELETE',`/api/bookings/${created.data.booking.id}`):response(500,{code:'SETUP_FAILED'});
+        const available=api('GET','/api/slots').data.slots.find(slot=>slot.id==='slot-3')?.booked===false;
+        renderScenario(`${t('response')}: ${created.status} → ${cancelled.status} · ${available?'slot available':'slot still booked'}`,created.status===201&&cancelled.status===204&&available);renderSlots();
+      }
+    }
+    function applyLanguage(){
+      document.documentElement.lang=state.language;document.documentElement.dir=state.language==='ar'?'rtl':'ltr';document.body.classList.toggle('rtl',state.language==='ar');
+      document.querySelectorAll('[data-copy]').forEach(node=>{node.textContent=t(node.dataset.copy)});
+      $('#language-toggle').textContent=state.language==='en'?'العربية':'English';$('#role-select').options[0].textContent=state.language==='ar'?'عميل':'Client';$('#role-select').options[1].textContent=state.language==='ar'?'مدير':'Admin';
+      renderSlots();renderLog();renderSchedule();
+    }
+    $('#booking-form').addEventListener('submit',event=>{event.preventDefault();const result=runRequest('POST','/api/bookings',{name:$('#customer-name').value,email:$('#customer-email').value,service:$('#service').value,slotId:$('#slot').value});if(result.status===201){setResult(`${t('bookingSuccess')} · ${result.data.booking.id}`,true)}else if(result.status===409){setResult(t('bookingConflict'),false)}else if(result.status===422){setResult(t('invalidEmail'),false)}else{setResult(`${t('response')}: ${result.status}`,false)}renderSlots();});
+    document.querySelectorAll('[data-scenario]').forEach(button=>button.addEventListener('click',()=>scenario(button.dataset.scenario)));
+    document.querySelectorAll('[data-endpoint]').forEach(button=>button.addEventListener('click',()=>{const result=button.dataset.endpoint==='slots'?runRequest('GET','/api/slots'):runRequest('GET','/api/admin/bookings');setResult(result.status===200?`${t('response')}: ${result.status}`:result.data.code,false)}));
+    $('#role-select').addEventListener('change',event=>{state.role=event.target.value;});
+    $('#language-toggle').addEventListener('click',()=>{state.language=state.language==='en'?'ar':'en';applyLanguage()});
+    $('#reset-lab').addEventListener('click',()=>{state.bookings=[];state.requests=[];state.nextId=1;$('#booking-result').className='result';$('#booking-result').innerHTML=`<span>${esc(t('ready'))}</span>`;$('#scenario-result').innerHTML=`<span class="small">${esc(t('scenarioReady'))}</span>`;renderSlots();renderLog();renderSchedule()});
+    applyLanguage();
+  </script>
+</body>
+</html>
