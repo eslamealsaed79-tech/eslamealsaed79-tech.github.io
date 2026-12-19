@@ -7,3 +7,19 @@
 @media(max-width:1000px){.wrap{width:calc(100% - 64px)}h1{letter-spacing:-3px}.hero-bottom{grid-template-columns:1fr}.hero-actions{justify-content:start}.about{gap:40px;grid-template-columns:1fr 1.3fr}.case-body{gap:40px;grid-template-columns:160px 1fr}.card-visual{height:280px}.top nav{gap:18px}}
 @media(max-width:680px){.wrap{width:calc(100% - 36px)}.top{padding-block:18px}.brand{font-size:13px;gap:8px}.monogram{width:31px;height:31px;font-size:11px}.top nav{gap:14px;font-size:12px}.top .nav-contact{padding:6px 10px;gap:5px}.top nav .nav-about{display:none}.hero{padding-top:45px;padding-bottom:28px}h1{font-size:48px;letter-spacing:-2.9px;margin-top:22px}h1 em{letter-spacing:-2.5px}.hero-bottom{margin-top:25px;gap:25px}.hero-bottom p{font-size:15px}.hero-actions{gap:20px}.section-note{display:none}.section-top{padding-top:18px;margin-bottom:20px}.project-grid{grid-template-columns:1fr;gap:31px}.card-visual{height:290px}.card-info h3{font-size:23px}.card-copy{font-size:14px}.feature-note{display:block;margin-top:27px}.feature-note span{display:block}.feature-note span+span{margin-top:8px}.about{padding:55px 0 40px;grid-template-columns:1fr;gap:27px}.about h2{font-size:35px;margin-top:15px}.about-copy>p{font-size:15px}.skills{gap:22px}.process{padding:26px}.process h2{font-size:24px}.process-list{grid-template-columns:1fr;gap:23px;margin-top:20px}.process-list article{border-top:1px solid #cfd7c5;padding-top:14px}.process-list h3{margin-top:6px}.contact{display:block;padding:49px 0 40px}.contact h2{font-size:37px;letter-spacing:-1.7px}.contact-links{margin-top:25px}.contact .button{padding-inline:17px}.footer{align-items:start;font-size:10px}.footer-links{gap:12px;flex-wrap:wrap;justify-content:end}.project-header{padding-top:28px}.project-header h1{font-size:43px;letter-spacing:-2px}.project-header .lead{font-size:16px}.project-cover{aspect-ratio:1.2;margin-top:26px}.project-cover.phone img,.project-cover.journal img{padding:14px}.case-body{grid-template-columns:1fr;gap:26px;padding-top:28px}.case-aside{padding-bottom:20px;border-bottom:1px solid var(--line)}.case-aside p{display:inline;margin-right:14px}.case-main h2{font-size:24px}.case-main p{font-size:15px}.next-project a{font-size:21px}.selection-points{display:grid;gap:10px}.proof h1{font-size:42px}.card-links a{min-height:35px;align-items:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+/* Composed project imagery keeps its full frame at every breakpoint. */
+.card-visual,.project-card:nth-child(n+3) .card-visual{height:auto;aspect-ratio:16/11}
+.card-visual img,.card-visual.phone img,.card-visual.journal img{object-fit:cover;object-position:center;padding:0}
+.project-number{display:inline-block;margin-right:10px;color:var(--green)}
+.project-cover{display:block;aspect-ratio:16/11;max-height:none}
+.project-cover img,.project-cover.phone img,.project-cover.journal img{object-fit:cover;padding:0}
+.project-gallery{margin-top:44px}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.gallery-grid figure{margin:0;min-width:0}
+.gallery-image{display:block;position:relative;aspect-ratio:16/11;overflow:hidden;border-radius:var(--radius);background:#e0e5d7}
+.gallery-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.gallery-image:hover img{transform:scale(1.025)}
+.gallery-grid figcaption{padding-top:17px;max-width:540px}
+.gallery-grid h3{font-size:22px;font-weight:400;line-height:1.25;letter-spacing:-.5px}
+.gallery-grid p{font-size:14px;color:var(--muted);margin-top:8px}
+@media(max-width:680px){.gallery-grid{grid-template-columns:1fr;gap:28px}.project-gallery{margin-top:30px}.card-open{width:34px;height:34px;bottom:12px;right:12px;font-size:19px}.gallery-grid h3{font-size:21px}}

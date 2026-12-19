@@ -22,4 +22,8 @@ Open http://127.0.0.1:4180. Production hosting is a GitHub Pages user site at th
 
 The original event brief, acceptance records, private application source/configuration and personal archive data are not part of this repository. The journal demo has invented profiles, browser-only data and no production archive connection. Its PWA update registration is disabled for the portfolio export. Lost Phone links to the existing public preview rather than publishing a later branch.
 
+[Our Little World public review notes](docs/our-little-world.md) explain anonymous access, supported journeys, local storage and the export's boundaries. The demo entry point always selects fictional data; production services, external metadata lookups and push registration are disabled. Its content policy blocks external data connections while allowing the site's sample images.
+
+Project pages include locally composed covers and supporting captures from the actual demos. Poultry Detective's presentation captions are English; its live interface is Arabic. Supplied illustrative artwork and models are credited in the case studies and the site's Evidence & credits page.
+
 No applications, private CV comparisons, applicant forms or credentials belong here. Do not infer that a public demo is an Arrived-native event or a complete production service.
