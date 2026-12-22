@@ -2,6 +2,7 @@ import { readFile, writeFile, mkdir, cp, readdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { profile, projects, selections } from '../content/projects.mjs';
+import { reviewPath, reviewBody } from '../content/response-review.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'dist');
@@ -27,7 +28,10 @@ await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 await cp(path.join(root, 'site'), out, { recursive: true });
 await cp(path.join(root, 'showcase'), out, { recursive: true });
-await writeFile(path.join(out, 'index.html'), page('AI-assisted Product Builder', 'Selected interactive applications, product concepts and learning tools by Islam Elsaied. Try the demos and explore the decisions behind them.', home));
+await mkdir(path.join(out,reviewPath), {recursive:true});
+await writeFile(path.join(out,reviewPath,'index.html'), page('Arabic & English response review', 'Compare four pairs of responses, including a technical translation, Egyptian dialogue and customer support. Inspect the decision and error labels.', reviewBody, reviewPath));
+const reviewLink = `<p class="review-link"><a class="text-link" href="${reviewPath}">Arabic & English AI response review · Explore four examples →</a></p>`;
+await writeFile(path.join(out, 'index.html'), page('AI-assisted Product Builder', 'Selected interactive applications, product concepts and learning tools by Islam Elsaied. Try the demos and explore the decisions behind them.', home.replace('<div class="feature-note">',reviewLink+'<div class="feature-note">')));
 for (const [index, p] of projects.entries()) {
   const dir = path.join(out, 'work', p.id); await mkdir(dir, { recursive: true });
   const next = projects[(index + 1) % projects.length];
@@ -67,6 +71,7 @@ const proof = `<main id="main" class="proof wrap"><a class="back" href="/">← B
 <p>The project pages distinguish what you can try now from the checks recorded on another version. A working preview is not a promise of a production service or a physical-device test.</p>
 <h2>Lost Phone OS</h2><p>The public preview and its <a href="${projects[0].evidenceUrl}">release report</a> are separate from the later completion branch. The public report records a 75-case browser suite. The later branch records 204 hosted browser checks and retains earlier failures. No current visitor-count or native-phone-equivalence claim is made.</p>
  <h2>NEXUS, PULSE & ATLAS</h2><p>These are fictional event concepts built with AI coding assistance and a supplied creative kit. Runtime export: events-f6eab1798541, originally built 18 December 2026. Historical local evidence records 17 unit tests; a final browser round passed 80/81, followed by a separate three-engine ATLAS reader retest. That is cumulative evidence, not one 81/81 run. Native Arrived parity and physical touch coverage have not been established.</p>
+ <h2>Response review</h2><p>The <a href="${reviewPath}">Arabic and English examples</a> are a fictional, AI-assisted exercise. The judgments illustrate a rubric and do not measure model performance or personal test results.</p>
  <h2>QA Booking Lab</h2><p>This is a deterministic browser exercise for a fictional booking contract. The public demo exposes 201 creation, 409 conflict, 422 validation, 403 role-boundary and 204 cancellation scenarios, along with a request log, local schedule and Arabic / English direction switch. It uses no real accounts, payments, external APIs or database. Private verification records the viewport, scenario and network checks separately.</p>
 <h2>Our Little World demo</h2><p>The public demo opens without an account and uses fictional Sami / Nour profiles. Its entry point always selects local demo data. Production services, push, service workers and external metadata lookups are disabled; browser policy also blocks external data connections. The public repository includes <a href="${projects[1].review}">review notes</a> and the runtime export, while the personal source and archive remain private.</p><p>Use invented content only. Text and added images stay in your browser, whose storage can be cleared or evicted and is accessible to same-origin scripts. The demo does not establish live multi-user synchronization. Ordinary site files are served by GitHub Pages.</p>
 <h2>Authorship & assets</h2><p>Islam sets product direction, directs AI-assisted implementation, reviews behavior and iterates. Event visuals and models came from the supplied kit; illustrative imagery and fictional portraits use AI assistance. No real clients, speakers, products or photojournalism are represented. The project presentations combine actual application captures with the supplied project artwork.</p><p>Poultry Detective uses native English scientific questions and numbered anatomy captures with English presentation captions. Its live interface is Arabic.</p>
@@ -75,7 +80,7 @@ const proof = `<main id="main" class="proof wrap"><a class="back" href="/">← B
 await mkdir(path.join(out, 'evidence'), { recursive: true });
 await writeFile(path.join(out, 'evidence/index.html'), page('Evidence & credits', 'Release-specific evidence, project scope, AI assistance and credits.', proof, '/evidence/'));
 await writeFile(path.join(out, 'robots.txt'), 'User-agent: *\nAllow: /\nDisallow: /for/\nDisallow: /demos/\nSitemap: '+profile.origin+'/sitemap.xml\n');
-await writeFile(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/',...projects.map(p=>`/work/${p.id}/`),'/evidence/'].map(p=>`<url><loc>${profile.origin+p}</loc></url>`).join('')}</urlset>`);
+await writeFile(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/',...projects.map(p=>`/work/${p.id}/`),reviewPath,'/evidence/'].map(p=>`<url><loc>${profile.origin+p}</loc></url>`).join('')}</urlset>`);
 await writeFile(path.join(out, '.nojekyll'), '');
 await writeFile(path.join(out, '404.html'), page('Page not found', 'Return to Islam Elsaied’s portfolio.', '<script>if(location.pathname.startsWith("/demos/our-little-world/")){location.replace("/demos/our-little-world/?route="+encodeURIComponent(location.pathname+location.search+location.hash))}</script><main id="main" class="proof wrap"><h1>That page isn’t here.</h1><p><a href="/">Return to the portfolio →</a></p></main>', '/404.html'));
 console.log(JSON.stringify({ result: 'BUILT', projects: projects.length, tailoredSelections: Object.keys(selections).length, output: out, files: (await readdir(out)).length }));
